@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SereneCare Clinic | Royal Medical Care & Luxury Hospitality</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Plus Jakarta Sans','sans-serif'],display:['Playfair Display','serif']},colors:{
+crimson:{50:'#FFF5F5',100:'#FFE4E6',200:'#FECDD3',300:'#FDA4AF',400:'#F43F5E',500:'#E11D48',600:'#C81D25',700:'#B91C1C',800:'#991B1B',900:'#7F1D1D'},
+gold:{200:'#F5E6B3',300:'#E9CE7C',400:'#DFBD52',500:'#D4AF37',600:'#B59226'},
+burgundy:{800:'#311116',900:'#240C10',950:'#1C0A0C'},ivory:'#FFFCFC',espresso:'#1F1214',muted:'#645254'}}}}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-ivory text-espresso font-sans antialiased selection:bg-crimson-100">
+
+<div id="cDot" class="cur"></div><div id="cRing" class="cur"></div>
+
+<div id="pre" class="fixed inset-0 z-[200] bg-burgundy-950 flex flex-col items-center justify-center">
+  <div class="beat w-20 h-20 rounded-2xl bg-gradient-to-br from-crimson-600 to-crimson-900 text-gold-300 flex items-center justify-center border border-gold-500/40 mb-6"><i data-i="heart" class="text-4xl"></i></div>
+  <svg viewBox="0 0 320 60" class="w-64 sm:w-80 h-14 overflow-visible"><defs><linearGradient id="g1"><stop offset="0" stop-color="#F43F5E"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#C81D25"/></linearGradient></defs>
+  <path class="ecg" fill="none" stroke="url(#g1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M0,32 L72,32 L90,15 L106,49 L124,5 L142,55 L158,32 L212,32 L228,21 L244,32 L320,32"/></svg>
+  <p class="font-display font-bold tracking-[.22em] text-ivory text-lg mt-3">Serene<span class="text-gold-400">Care</span> Clinic</p>
+</div>
+
+<div class="fixed top-0 inset-x-0 h-1 z-[100] pointer-events-none"><div id="prog" class="h-full w-0 bg-gradient-to-r from-crimson-600 via-crimson-400 to-gold-500 shadow-[0_0_14px_rgba(200,29,37,.85)]"></div></div>
+
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 bg-ivory/70 backdrop-blur-md">
+  <div class="wrap flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-3 group shrink-0">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-crimson-600 to-crimson-900 text-gold-300 flex items-center justify-center shadow-lg shadow-crimson-600/25 group-hover:rotate-6 transition-transform border border-gold-500/30"><i data-i="heart" class="text-xl"></i></div>
+      <div><span class="font-display font-extrabold text-xl block leading-none">Serene<span class="text-crimson-600">Care</span></span><span class="text-[10px] tracking-[.2em] text-gold-600 font-bold whitespace-nowrap">Medical &amp; Hospitality</span></div>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-espresso/80">
+      <a href="#home">Home</a><a href="#services">Services</a><a href="#stats">Impact</a><a href="#doctors">Specialists</a><a href="#testimonials">Stories</a><a href="#book">Book</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#book" class="btn hidden sm:inline-flex bg-gradient-to-r from-crimson-600 to-crimson-800 text-white text-sm px-5 py-2.5 !rounded-full shadow-lg shadow-crimson-600/25 border border-gold-500/25"><i data-i="cal" class="text-gold-300"></i>Book visit</a>
+      <button id="mBtn" aria-label="Open menu" class="md:hidden w-10 h-10 rounded-xl bg-crimson-50 text-crimson-700 flex items-center justify-center border border-crimson-100"><i data-i="menu" class="text-lg"></i></button>
+    </div>
+  </div>
+  <div id="mMenu" class="md:hidden hidden absolute top-full inset-x-0 bg-ivory/95 backdrop-blur-lg border-t border-crimson-100 shadow-2xl px-4 py-5 space-y-2">
+    <a href="#home" class="ml block px-4 py-2.5 rounded-xl hover:bg-crimson-50 font-medium">Home</a><a href="#services" class="ml block px-4 py-2.5 rounded-xl hover:bg-crimson-50 font-medium">Services</a><a href="#stats" class="ml block px-4 py-2.5 rounded-xl hover:bg-crimson-50 font-medium">Impact</a><a href="#doctors" class="ml block px-4 py-2.5 rounded-xl hover:bg-crimson-50 font-medium">Specialists</a><a href="#testimonials" class="ml block px-4 py-2.5 rounded-xl hover:bg-crimson-50 font-medium">Patient stories</a>
+    <a href="#book" class="ml block px-4 py-2.5 rounded-xl bg-gradient-to-r from-crimson-600 to-crimson-800 text-white font-semibold text-center">Book appointment</a>
+  </div>
+</header>
+
+<section id="home" class="relative flex items-center bg-gradient-to-br from-crimson-50 via-ivory to-crimson-100/40 overflow-hidden" style="padding-top:76px;min-height:100vh">
+  <canvas id="cv" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+  <div class="aurora absolute -top-24 -left-24 w-[30rem] h-[30rem] bg-crimson-400/20 blur-3xl pointer-events-none"></div>
+  <div class="aurora absolute bottom-0 right-0 w-[34rem] h-[34rem] bg-gold-500/20 blur-3xl pointer-events-none" style="animation-delay:-6s"></div>
+  <div id="drifts" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+  <svg class="absolute bottom-6 left-0 w-full h-16 pointer-events-none opacity-60" viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="ecg-run" fill="none" stroke="#C81D25" stroke-width="2.5" stroke-linecap="round" pathLength="1200" d="M0,30 L300,30 L320,12 L338,48 L358,4 L378,54 L396,30 L700,30 L720,18 L738,30 L1200,30"/></svg>
+  <div class="wrap relative z-10 py-14 lg:py-20 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_.85fr] gap-12 items-center">
+      <div class="text-center lg:text-left">
+        <div class="hf inline-flex items-center gap-2.5 bg-ivory/90 backdrop-blur border border-crimson-200 shadow-sm px-4 py-2 rounded-full mb-6">
+          <span class="radar flex h-2.5 w-2.5"><span class="relative rounded-full h-2.5 w-2.5 bg-crimson-600"></span></span>
+          <span class="text-xs sm:text-sm font-bold">24/7 emergency &amp; cardiac care · <span class="text-crimson-600">NABH certified</span></span>
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.9rem] font-extrabold leading-[1.12] tracking-tight mb-6">
+          <span class="k block overflow-hidden"><span>Royal precision</span></span>
+          <span class="k k2 block overflow-hidden"><span>medicine, with</span></span>
+          <span class="k k3 block overflow-hidden"><span class="grad-text italic">timeless hospitality</span></span>
+        </h1>
+        <p class="hf text-base sm:text-lg text-muted max-w-xl mx-auto lg:mx-0 mb-9 leading-relaxed">Renowned cardiac and medical specialists, painless diagnostics and five-star concierge service, all built around your comfort.</p>
+        <div class="hf flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <a href="#book" class="btn mag w-full sm:w-auto bg-gradient-to-r from-crimson-600 via-crimson-700 to-crimson-800 text-white px-8 py-4 shadow-xl shadow-crimson-700/30 border border-gold-500/30"><i data-i="cal" class="text-gold-300 text-lg"></i>Reserve appointment</a>
+          <a href="#services" class="btn mag w-full sm:w-auto bg-ivory hover:bg-crimson-50 border border-crimson-200 px-8 py-4 shadow-sm">Explore specialties<i data-i="arr" class="text-crimson-600"></i></a>
+        </div>
+      </div>
+      <div class="relative hidden sm:block">
+        <div id="stage" class="relative w-full aspect-square max-w-md mx-auto">
+          <div class="px absolute inset-6 rounded-[2.5rem] bg-gradient-to-br from-burgundy-950 via-crimson-900 to-crimson-700 shadow-2xl shadow-crimson-900/40 p-8 text-ivory flex flex-col justify-between border border-gold-500/30" data-d="12">
+            <div class="flex justify-between items-start"><div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center border border-gold-500/35"><i data-i="heart" class="text-2xl text-gold-300"></i></div><span class="px-3.5 py-1 rounded-full bg-gold-500/20 text-gold-200 text-xs font-bold border border-gold-400/40">Luxury private suites</span></div>
+            <div class="flex justify-center"><svg viewBox="0 0 120 120" class="w-28 h-28"><circle cx="60" cy="60" r="52" fill="none" stroke="#D4AF37" stroke-width="1.2" stroke-dasharray="6 5" opacity=".5"><animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="30s" repeatCount="indefinite"/></circle><circle cx="60" cy="60" r="38" fill="rgba(255,255,255,.06)" stroke="rgba(244,63,94,.45)" stroke-width="1.5"/><path d="M32 60 H47 L53 42 L61 78 L69 50 L75 60 H88" fill="none" stroke="#F5E6B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><p class="text-gold-300 text-xs font-semibold mb-1">SereneCare signature</p><h3 class="font-display text-2xl font-bold leading-snug">Calm spaces. Zero anxiety.</h3><p class="text-crimson-100/80 text-xs mt-2 leading-relaxed">Welcome lounge, complimentary herbal infusions and same-day digital diagnostics.</p></div>
+          </div>
+          <div class="fl-badge px bob absolute top-2 left-0 bg-ivory/95 backdrop-blur p-3.5 rounded-2xl shadow-xl border border-crimson-100 flex items-center gap-3 z-20" data-d="20"><div class="w-10 h-10 rounded-xl bg-crimson-50 text-crimson-600 flex items-center justify-center border border-crimson-100"><i data-i="cross"></i></div><div><p class="text-xs font-extrabold leading-none whitespace-nowrap">24/7 emergency</p><p class="text-[11px] text-muted mt-1 whitespace-nowrap">Rapid cardiac care</p></div></div>
+          <div class="fl-badge px bob2 absolute top-1/2 right-0 bg-ivory/95 backdrop-blur p-3.5 rounded-2xl shadow-xl border border-gold-200 flex items-center gap-3 z-20" data-d="24" style="margin-top:-28px"><div class="w-10 h-10 rounded-xl bg-gold-200/45 text-gold-600 flex items-center justify-center"><i data-i="star"></i></div><div><p class="text-xs font-extrabold leading-none whitespace-nowrap">4.9 rating</p><p class="text-[11px] text-muted mt-1 whitespace-nowrap">15k+ reviews</p></div></div>
+          <div class="fl-badge px bob3 absolute bottom-2 left-4 bg-ivory/95 backdrop-blur p-3.5 rounded-2xl shadow-xl border border-crimson-100 flex items-center gap-3 z-20" data-d="18"><div class="w-10 h-10 rounded-xl bg-burgundy-950 text-gold-400 flex items-center justify-center border border-gold-500/30"><i data-i="award"></i></div><div><p class="text-xs font-extrabold leading-none whitespace-nowrap">NABH certified</p><p class="text-[11px] text-muted mt-1 whitespace-nowrap">Global standards</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mqw bg-gradient-to-r from-crimson-900 via-crimson-700 to-crimson-900 py-4 border-y border-gold-500/35 overflow-hidden select-none"><div id="mq" class="mq items-center gap-10 text-ivory text-sm font-semibold"></div></div>
+
+<section id="services" class="py-24 bg-ivory">
+  <div class="wrap">
+    <div class="text-center max-w-2xl mx-auto mb-10 rv up"><span class="inline-block px-4 py-1.5 rounded-full bg-crimson-50 text-crimson-700 border border-crimson-100 text-xs font-bold mb-3">Our specialties</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold mb-5"><span class="h2u">Elevated medical care</span></h2>
+      <p class="text-muted text-sm sm:text-base">Pick a specialty, then hover a card to see it respond.</p></div>
+    <div id="filters" class="flex flex-wrap justify-center gap-3 mb-12 rv up"></div>
+    <div id="grid" class="grid gap-7 items-stretch" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"></div>
+  </div>
+</section>
+
+<section id="stats" class="py-20 bg-burgundy-950 text-ivory relative overflow-hidden">
+  <div class="aurora absolute -left-24 top-0 w-96 h-96 bg-crimson-600/20 blur-3xl pointer-events-none"></div>
+  <div class="wrap relative z-10"><div id="statRow" class="grid gap-8 text-center" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div></div>
+</section>
+
+<section id="doctors" class="py-24 bg-crimson-50/70">
+  <div class="wrap">
+    <div class="text-center max-w-2xl mx-auto mb-14 rv up"><span class="inline-block px-4 py-1.5 rounded-full bg-ivory text-crimson-700 border border-crimson-100 text-xs font-bold mb-3">Medical experts</span><h2 class="font-display text-3xl sm:text-4xl font-extrabold"><span class="h2u">Meet our specialists</span></h2></div>
+    <div id="docs" class="grid gap-7 items-stretch" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))"></div>
+  </div>
+</section>
+
+<section id="testimonials" class="py-24 bg-ivory overflow-hidden">
+  <div class="wrap text-center">
+    <div class="rv up mb-12"><span class="inline-block px-4 py-1.5 rounded-full bg-crimson-50 text-crimson-700 border border-crimson-100 text-xs font-bold mb-3">Patient stories</span><h2 class="font-display text-3xl sm:text-4xl font-extrabold"><span class="h2u">Cherished by our patients</span></h2></div>
+    <div id="car" class="max-w-[780px] mx-auto bg-gradient-to-br from-crimson-50 via-ivory to-gold-200/20 border border-crimson-100 rounded-[2.5rem] p-8 sm:p-12 shadow-xl shadow-crimson-900/5 rv zm">
+      <div class="font-display text-6xl leading-none text-crimson-200 mb-2">“</div>
+      <div id="slides" class="grid"></div>
+      <div id="dots" class="flex justify-center gap-2.5 mt-8"></div>
+    </div>
+  </div>
+</section>
+
+<section id="book" class="py-24 bg-gradient-to-br from-burgundy-950 via-crimson-900 to-burgundy-950 relative overflow-hidden">
+  <div class="aurora absolute top-0 right-0 w-96 h-96 bg-crimson-500/20 blur-3xl pointer-events-none"></div>
+  <div class="wrap relative z-10">
+    <div class="bg-ivory/95 rounded-[2.2rem] shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] border border-gold-500/25 rv up">
+      <div class="bg-gradient-to-br from-crimson-700 via-crimson-800 to-burgundy-950 text-ivory p-8 sm:p-10 flex flex-col justify-between gap-8">
+        <div><span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/20 text-gold-300 border border-gold-400/35 text-xs font-bold mb-4">Priority booking</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-extrabold mb-4">Reserve your care visit</h3><p class="text-crimson-100 text-sm leading-relaxed">Our concierge confirms your preferred suite within 10 minutes.</p></div>
+        <div class="space-y-4 text-sm">
+          <div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-white/10 text-gold-300 flex items-center justify-center border border-gold-500/20"><i data-i="phone"></i></span>+91 98765 43210</div>
+          <div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-white/10 text-gold-300 flex items-center justify-center border border-gold-500/20"><i data-i="mail"></i></span>concierge@serenecare.clinic</div>
+          <div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-white/10 text-gold-300 flex items-center justify-center border border-gold-500/20"><i data-i="pin"></i></span>42 Royal Wellness Ave, Green Park</div>
+        </div>
+      </div>
+      <div class="p-8 sm:p-10">
+        <form id="form" class="space-y-6" novalidate>
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div class="fg"><input id="fn" type="text" placeholder=" " autocomplete="name" required><label for="fn">Full name *</label></div>
+            <div class="fg"><input id="fp" type="tel" placeholder=" " autocomplete="tel" required><label for="fp">Phone number *</label></div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div class="fg"><select id="fd" required><option value="" disabled selected hidden></option><option>Cardiology</option><option>Express Diagnostics</option><option>Executive Wellness</option><option>Painless Dentistry</option></select><label for="fd">Specialty *</label></div>
+            <div class="fg"><input id="fdt" type="date" required><label for="fdt" class="fl">Preferred date *</label></div>
+          </div>
+          <div class="fg"><textarea id="fnote" rows="3" placeholder=" " class="resize-none"></textarea><label for="fnote">Comfort requests or notes</label></div>
+          <button type="submit" class="btn mag w-full bg-gradient-to-r from-crimson-600 via-crimson-700 to-crimson-900 text-white py-4 shadow-xl shadow-crimson-700/30 border border-gold-500/30"><i data-i="send" class="text-gold-300"></i>Request appointment</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-burgundy-950 text-crimson-100/75 pt-16 pb-10 border-t border-gold-500/20">
+  <div class="wrap">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-10 pb-12 border-b border-crimson-900/50">
+      <div><div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson-600 to-crimson-800 text-gold-300 flex items-center justify-center border border-gold-500/30"><i data-i="heart"></i></div><span class="font-display font-bold text-xl text-ivory">Serene<span class="text-gold-400">Care</span></span></div><p class="text-sm leading-relaxed">Royal medical precision with warm five-star hospitality, always centred on your comfort.</p></div>
+      <div><h4 class="font-display font-bold text-ivory mb-4">Navigate</h4><ul class="space-y-2 text-sm"><li><a href="#home" class="hover:text-gold-300">Home</a></li><li><a href="#services" class="hover:text-gold-300">Specialties</a></li><li><a href="#doctors" class="hover:text-gold-300">Specialists</a></li><li><a href="#book" class="hover:text-gold-300">Book a visit</a></li></ul></div>
+      <div><h4 class="font-display font-bold text-ivory mb-4">Hours</h4><ul class="space-y-2 text-sm"><li class="flex justify-between"><span>Mon–Sat</span><span class="text-ivory">8 AM–9 PM</span></li><li class="flex justify-between"><span>Sunday</span><span class="text-ivory">10 AM–4 PM</span></li><li class="flex justify-between pt-2 border-t border-crimson-900/50"><span class="text-gold-400 font-semibold">Emergency</span><span class="text-crimson-300 font-semibold">24/7</span></li></ul></div>
+      <div><h4 class="font-display font-bold text-ivory mb-4">Concierge</h4><p class="text-sm mb-2">42 Royal Wellness Ave, Green Park</p><p class="text-sm text-ivory font-semibold flex items-center gap-2"><i data-i="phone" class="text-gold-400"></i>+91 98765 43210</p></div>
+    </div>
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm"><p>© 2026 SereneCare Clinic. All rights reserved.</p>
+      <div class="glow inline-flex items-center gap-2 bg-burgundy-900 border border-gold-500/55 px-5 py-2.5 rounded-full"><span class="text-crimson-100/85 text-xs">Designed &amp; developed by</span><span class="font-display font-extrabold bg-gradient-to-r from-gold-300 via-crimson-300 to-gold-400 bg-clip-text text-transparent">#Creators</span></div></div>
+  </div>
+</footer>
+
+<div class="fixed right-6 z-40 flex flex-col gap-3.5" style="bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))">
+  <button id="top" aria-label="Back to top" class="w-12 h-12 rounded-full bg-ivory text-crimson-700 border border-crimson-200 shadow-xl flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none"><i data-i="up" class="text-lg"></i></button>
+  <a href="tel:108" aria-label="Emergency call 108" class="radar w-12 h-12 rounded-full bg-gradient-to-br from-crimson-600 to-crimson-800 text-ivory shadow-xl flex items-center justify-center hover:scale-110 transition-transform border border-gold-500/40"><i data-i="phone" class="text-lg relative"></i></a>
+  <a href="#book" aria-label="Quick book appointment" class="radar radar-g w-12 h-12 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-burgundy-950 shadow-xl flex items-center justify-center hover:scale-110 transition-transform"><i data-i="cal" class="text-lg relative"></i></a>
+</div>
+
+<div id="modal" role="dialog" aria-modal="true" class="fixed inset-0 z-[120] hidden items-center justify-center bg-burgundy-950/75 backdrop-blur-sm p-4">
+  <div id="mc" class="relative overflow-hidden bg-ivory rounded-3xl max-w-md w-full p-8 text-center shadow-2xl border border-gold-500/35 transition-all duration-300 scale-95 opacity-0">
+    <div id="cfb" class="absolute inset-0 pointer-events-none"></div>
+    <div class="relative z-10"><div class="w-16 h-16 rounded-full bg-gradient-to-br from-crimson-600 to-crimson-800 text-gold-300 flex items-center justify-center text-3xl mx-auto mb-5 shadow-lg border border-gold-400/40"><i data-i="check"></i></div>
+      <h3 class="font-display text-2xl font-extrabold mb-2">Request received</h3><p id="mm" class="text-muted text-sm leading-relaxed mb-6"></p>
+      <button id="mClose" class="btn w-full bg-gradient-to-r from-crimson-600 to-crimson-800 text-white py-3">Thank you</button></div>
+  </div>
+</div>
+<div id="toast" role="alert" class="fixed left-6 z-[130] hidden bg-burgundy-950 text-ivory px-5 py-3.5 rounded-2xl shadow-2xl items-center gap-3 text-sm font-medium border border-gold-500/35" style="bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))"><i data-i="alert" class="text-gold-400"></i><span id="tm"></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>

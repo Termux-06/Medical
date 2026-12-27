@@ -1,0 +1,92 @@
+*,*::before,*::after{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden}
+body{overflow-x:hidden}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid #D4AF37;outline-offset:3px}
+#navbar{height:76px;display:flex;align-items:center;transition:background .3s,box-shadow .3s}
+#navbar.scrolled{background:rgba(255,252,252,.92);backdrop-filter:blur(14px);box-shadow:0 10px 30px -12px rgba(28,10,12,.18)}
+#navbar nav a{position:relative;padding:4px 0}
+#navbar nav a::after{content:'';position:absolute;left:0;bottom:-2px;height:2px;width:0;background:linear-gradient(90deg,#C81D25,#D4AF37);transition:width .3s}
+#navbar nav a:hover::after,#navbar nav a.on::after{width:100%}
+#navbar nav a.on{color:#C81D25}
+/* cursor */
+.cur{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:9999px;display:none;translate:-50% -50%}
+@media(pointer:fine){.cur{display:block}}
+#cDot{width:7px;height:7px;background:#C81D25;box-shadow:0 0 10px rgba(200,29,37,.8)}
+#cRing{width:36px;height:36px;border:1.5px solid rgba(200,29,37,.55);background:rgba(244,63,94,.06);transition:width .25s,height .25s,border-color .25s,background .25s}
+#cRing.hov{width:60px;height:60px;border-color:#D4AF37;background:rgba(212,175,55,.12)}
+/* preloader */
+@keyframes ecg{0%{stroke-dashoffset:620}65%{stroke-dashoffset:0}100%{stroke-dashoffset:-620}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.1);box-shadow:0 0 42px rgba(244,63,94,.7)}}
+.ecg{stroke-dasharray:620;animation:ecg 1.9s ease-in-out infinite}
+.beat{animation:beat 1.4s ease-in-out infinite;box-shadow:0 0 20px rgba(200,29,37,.45)}
+#pre{transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .8s}
+#pre.out{transform:translateY(-100%);opacity:0;pointer-events:none}
+/* motion */
+@keyframes morph{0%,100%{transform:translate(0,0) scale(1);border-radius:60% 40% 30% 70%/60% 30% 70% 40%}50%{transform:translate(40px,-30px) scale(1.1);border-radius:30% 60% 70% 40%/50% 60% 30% 60%}}
+.aurora{animation:morph 14s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.grad-text{background:linear-gradient(110deg,#C81D25,#F43F5E,#D4AF37,#991B1B,#C81D25);background-size:250% 250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s ease infinite}
+@keyframes up{from{transform:translateY(115%);opacity:0}to{transform:none;opacity:1}}
+.k>span{display:inline-block;transform:translateY(115%);opacity:0;padding-bottom:.12em}
+body.ready .k>span{animation:up .9s cubic-bezier(.16,1,.3,1) forwards}
+body.ready .k2>span{animation-delay:.14s}body.ready .k3>span{animation-delay:.28s}
+@keyframes fade{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hf{opacity:0}body.ready .hf{animation:fade .9s cubic-bezier(.16,1,.3,1) .5s forwards}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.bob{animation:bob 5s ease-in-out infinite}.bob2{animation:bob 6s ease-in-out .8s infinite}.bob3{animation:bob 5.5s ease-in-out 1.4s infinite}
+@keyframes radar{0%{transform:scale(.8);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.radar{position:relative}.radar::before{content:'';position:absolute;inset:0;border-radius:9999px;background:#C81D25;animation:radar 1.9s ease-out infinite}
+.radar-g::before{background:#D4AF37}
+@keyframes drift{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.5}100%{transform:translateY(-110vh) rotate(200deg);opacity:0}}
+.drift{position:absolute;bottom:-40px;color:#C81D25;animation:drift linear infinite;pointer-events:none}
+@keyframes ecgrun{to{stroke-dashoffset:-1200}}
+.ecg-run{stroke-dasharray:140 1060;animation:ecgrun 4s linear infinite}
+.mq{display:flex;width:max-content;animation:mq 32s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mqw:hover .mq{animation-play-state:paused}
+@keyframes iconhop{40%{transform:translateY(-9px) scale(1.1)}70%{transform:translateY(-3px)}}
+/* cards */
+.rv{opacity:0;transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.up{transform:translateY(38px)}.rv.lf{transform:translateX(-42px)}.rv.rt{transform:translateX(42px)}.rv.zm{transform:scale(.88)}
+.rv.on{opacity:1;transform:none}
+.tilt{position:relative;height:100%;background:#FFF5F5;border:1px solid #FFE4E6;border-radius:1.5rem;padding:2rem;display:flex;flex-direction:column;transition:transform .25s ease-out,box-shadow .35s;overflow:hidden}
+.tilt::before{content:'';position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(212,175,55,.22),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tilt:hover::before{opacity:1}
+.tilt:hover{box-shadow:0 24px 50px -18px rgba(200,29,37,.35);border-color:#FECDD3}
+.tilt:hover .sic{animation:iconhop .6s both;background:linear-gradient(135deg,#C81D25,#991B1B);color:#fff}
+.dc .ov{transform:translateY(105%);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.dc:hover .ov,.dc:focus-within .ov{transform:none}
+.dc .fr{transition:transform .5s,box-shadow .5s}
+.dc:hover .fr{transform:translateY(-6px) scale(1.06);box-shadow:0 18px 34px -10px rgba(200,29,37,.4)}
+.ring{transition:stroke-dashoffset 2s cubic-bezier(.16,1,.3,1);transform:rotate(-90deg);transform-origin:60px 60px}
+@keyframes tw{50%{opacity:.7;transform:scale(1.15)}}
+.stars svg{animation:tw 2.2s ease-in-out infinite}.stars svg:nth-child(2){animation-delay:.2s}.stars svg:nth-child(3){animation-delay:.4s}.stars svg:nth-child(4){animation-delay:.6s}.stars svg:nth-child(5){animation-delay:.8s}
+.slide{grid-area:1/1;transition:opacity .7s,transform .7s;opacity:0;transform:translateY(14px);pointer-events:none}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.h2u{position:relative;display:inline-block}
+.h2u::after{content:'';position:absolute;left:10%;right:10%;bottom:-8px;height:3px;border-radius:3px;background:linear-gradient(90deg,#C81D25,#D4AF37);transform:scaleX(0);transform-origin:left;transition:transform 1s .3s}
+.on .h2u::after,.h2u.on::after{transform:scaleX(1)}
+/* buttons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font-weight:700;border-radius:1rem;transition:box-shadow .3s,translate .2s}
+.btn::after{content:'';position:absolute;top:0;left:-130%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .65s}
+.btn:hover::after{left:145%}
+.rip{position:absolute;border-radius:50%;transform:scale(0);animation:rp .65s linear;background:rgba(255,255,255,.45);pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+/* form */
+.fg{position:relative}
+.fg input,.fg select,.fg textarea{width:100%;padding:.95rem 1rem;border-radius:.75rem;border:1px solid #FECDD3;background:#FFFCFC;font-size:.9rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:#C81D25;box-shadow:0 0 0 3px rgba(225,29,72,.15)}
+.fg label{position:absolute;left:1rem;top:.95rem;font-size:.9rem;color:#645254;pointer-events:none;transition:all .2s;transform-origin:left}
+.fg input:focus~label,.fg input:not(:placeholder-shown)~label,.fg textarea:focus~label,.fg textarea:not(:placeholder-shown)~label,.fg select:focus~label,.fg select:valid~label,.fg .fl{transform:translateY(-1.55rem) scale(.82);color:#C81D25;background:#FFFCFC;padding:0 .4rem;font-weight:600}
+.fg.bad input,.fg.bad select{border-color:#E11D48;animation:shake .4s}
+@keyframes shake{25%{translate:-6px}75%{translate:6px}}
+/* confetti */
+@keyframes fall{to{transform:translateY(420px) rotate(540deg);opacity:0}}
+.cf{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes glow{50%{box-shadow:0 0 24px rgba(212,175,55,.75),0 0 36px rgba(244,63,94,.4)}}
+.glow{box-shadow:0 0 12px rgba(212,175,55,.35);animation:glow 2.6s ease-in-out infinite}
+@media(max-width:639px){.fl-badge{display:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
