@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SereneCare Clinic | Royal Medical Care & Luxury Hospitality</title>
+<meta name="claude:search" content="Marketing website for SereneCare Clinic, a luxury cardiology, diagnostics, wellness and dental clinic. Visitors browse specialties, meet doctors, read patient stories and request an appointment. Crimson, gold and ivory look with heartbeat animations, similar to a premium hospital landing page.">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Plus Jakarta Sans','sans-serif'],display:['Playfair Display','serif']},colors:{
+crimson:{50:'#FFF5F5',100:'#FFE4E6',200:'#FECDD3',300:'#FDA4AF',400:'#F43F5E',500:'#E11D48',600:'#C81D25',700:'#B91C1C',800:'#991B1B',900:'#7F1D1D'},
+gold:{200:'#F5E6B3',300:'#E9CE7C',400:'#DFBD52',500:'#D4AF37',600:'#B59226'},
+burgundy:{800:'#311116',900:'#240C10',950:'#1C0A0C'},ivory:'#FFFCFC',espresso:'#1F1214',muted:'#645254'}}}}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden}
+body{overflow-x:hidden}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid #D4AF37;outline-offset:3px}
+#navbar{height:76px;display:flex;align-items:center;transition:background .3s,box-shadow .3s}
+#navbar.scrolled{background:rgba(255,252,252,.92);backdrop-filter:blur(14px);box-shadow:0 10px 30px -12px rgba(28,10,12,.18)}
+#navbar nav a{position:relative;padding:4px 0}
+#navbar nav a::after{content:'';position:absolute;left:0;bottom:-2px;height:2px;width:0;background:linear-gradient(90deg,#C81D25,#D4AF37);transition:width .3s}
+#navbar nav a:hover::after,#navbar nav a.on::after{width:100%}
+#navbar nav a.on{color:#C81D25}
+/* cursor */
+.cur{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:9999px;display:none;translate:-50% -50%}
+@media(pointer:fine){.cur{display:block}}
+#cDot{width:7px;height:7px;background:#C81D25;box-shadow:0 0 10px rgba(200,29,37,.8)}
+#cRing{width:36px;height:36px;border:1.5px solid rgba(200,29,37,.55);background:rgba(244,63,94,.06);transition:width .25s,height .25s,border-color .25s,background .25s}
+#cRing.hov{width:60px;height:60px;border-color:#D4AF37;background:rgba(212,175,55,.12)}
+/* preloader */
+@keyframes ecg{0%{stroke-dashoffset:620}65%{stroke-dashoffset:0}100%{stroke-dashoffset:-620}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.1);box-shadow:0 0 42px rgba(244,63,94,.7)}}
+.ecg{stroke-dasharray:620;animation:ecg 1.9s ease-in-out infinite}
+.beat{animation:beat 1.4s ease-in-out infinite;box-shadow:0 0 20px rgba(200,29,37,.45)}
+#pre{transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .8s}
+#pre.out{transform:translateY(-100%);opacity:0;pointer-events:none}
+/* motion */
+@keyframes morph{0%,100%{transform:translate(0,0) scale(1);border-radius:60% 40% 30% 70%/60% 30% 70% 40%}50%{transform:translate(40px,-30px) scale(1.1);border-radius:30% 60% 70% 40%/50% 60% 30% 60%}}
+.aurora{animation:morph 14s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.grad-text{background:linear-gradient(110deg,#C81D25,#F43F5E,#D4AF37,#991B1B,#C81D25);background-size:250% 250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s ease infinite}
+@keyframes up{from{transform:translateY(115%);opacity:0}to{transform:none;opacity:1}}
+.k>span{display:inline-block;transform:translateY(115%);opacity:0;padding-bottom:.12em}
+body.ready .k>span{animation:up .9s cubic-bezier(.16,1,.3,1) forwards}
+body.ready .k2>span{animation-delay:.14s}body.ready .k3>span{animation-delay:.28s}
+@keyframes fade{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hf{opacity:0}body.ready .hf{animation:fade .9s cubic-bezier(.16,1,.3,1) .5s forwards}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.bob{animation:bob 5s ease-in-out infinite}.bob2{animation:bob 6s ease-in-out .8s infinite}.bob3{animation:bob 5.5s ease-in-out 1.4s infinite}
+@keyframes radar{0%{transform:scale(.8);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.radar{position:relative}.radar::before{content:'';position:absolute;inset:0;border-radius:9999px;background:#C81D25;animation:radar 1.9s ease-out infinite}
+.radar-g::before{background:#D4AF37}
+@keyframes drift{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.5}100%{transform:translateY(-110vh) rotate(200deg);opacity:0}}
+.drift{position:absolute;bottom:-40px;color:#C81D25;animation:drift linear infinite;pointer-events:none}
+@keyframes ecgrun{to{stroke-dashoffset:-1200}}
+.ecg-run{stroke-dasharray:140 1060;animation:ecgrun 4s linear infinite}
+.mq{display:flex;width:max-content;animation:mq 32s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mqw:hover .mq{animation-play-state:paused}
+@keyframes iconhop{40%{transform:translateY(-9px) scale(1.1)}70%{transform:translateY(-3px)}}
+/* cards */
+.rv{opacity:0;transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.up{transform:translateY(38px)}.rv.lf{transform:translateX(-42px)}.rv.rt{transform:translateX(42px)}.rv.zm{transform:scale(.88)}
+.rv.on{opacity:1;transform:none}
+.tilt{position:relative;height:100%;background:#FFF5F5;border:1px solid #FFE4E6;border-radius:1.5rem;padding:2rem;display:flex;flex-direction:column;transition:transform .25s ease-out,box-shadow .35s;overflow:hidden}
+.tilt::before{content:'';position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(212,175,55,.22),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tilt:hover::before{opacity:1}
+.tilt:hover{box-shadow:0 24px 50px -18px rgba(200,29,37,.35);border-color:#FECDD3}
+.tilt:hover .sic{animation:iconhop .6s both;background:linear-gradient(135deg,#C81D25,#991B1B);color:#fff}
+.dc .ov{transform:translateY(105%);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.dc:hover .ov,.dc:focus-within .ov{transform:none}
+.dc .fr{transition:transform .5s,box-shadow .5s}
+.dc:hover .fr{transform:translateY(-6px) scale(1.06);box-shadow:0 18px 34px -10px rgba(200,29,37,.4)}
+.ring{transition:stroke-dashoffset 2s cubic-bezier(.16,1,.3,1);transform:rotate(-90deg);transform-origin:60px 60px}
+@keyframes tw{50%{opacity:.7;transform:scale(1.15)}}
+.stars svg{animation:tw 2.2s ease-in-out infinite}.stars svg:nth-child(2){animation-delay:.2s}.stars svg:nth-child(3){animation-delay:.4s}.stars svg:nth-child(4){animation-delay:.6s}.stars svg:nth-child(5){animation-delay:.8s}
+.slide{grid-area:1/1;transition:opacity .7s,transform .7s;opacity:0;transform:translateY(14px);pointer-events:none}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.h2u{position:relative;display:inline-block}
+.h2u::after{content:'';position:absolute;left:10%;right:10%;bottom:-8px;height:3px;border-radius:3px;background:linear-gradient(90deg,#C81D25,#D4AF37);transform:scaleX(0);transform-origin:left;transition:transform 1s .3s}
+.on .h2u::after,.h2u.on::after{transform:scaleX(1)}
+/* buttons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font-weight:700;border-radius:1rem;transition:box-shadow .3s,translate .2s}
+.btn::after{content:'';position:absolute;top:0;left:-130%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .65s}
+.btn:hover::after{left:145%}
+.rip{position:absolute;border-radius:50%;transform:scale(0);animation:rp .65s linear;background:rgba(255,255,255,.45);pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+/* form */
+.fg{position:relative}
+.fg input,.fg select,.fg textarea{width:100%;padding:.95rem 1rem;border-radius:.75rem;border:1px solid #FECDD3;background:#FFFCFC;font-size:.9rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:#C81D25;box-shadow:0 0 0 3px rgba(225,29,72,.15)}
+.fg label{position:absolute;left:1rem;top:.95rem;font-size:.9rem;color:#645254;pointer-events:none;transition:all .2s;transform-origin:left}
+.fg input:focus~label,.fg input:not(:placeholder-shown)~label,.fg textarea:focus~label,.fg textarea:not(:placeholder-shown)~label,.fg select:focus~label,.fg select:valid~label,.fg .fl{transform:translateY(-1.55rem) scale(.82);color:#C81D25;background:#FFFCFC;padding:0 .4rem;font-weight:600}
+.fg.bad input,.fg.bad select{border-color:#E11D48;animation:shake .4s}
+@keyframes shake{25%{translate:-6px}75%{translate:6px}}
+/* confetti */
+@keyframes fall{to{transform:translateY(420px) rotate(540deg);opacity:0}}
+.cf{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes glow{50%{box-shadow:0 0 24px rgba(212,175,55,.75),0 0 36px rgba(244,63,94,.4)}}
+.glow{box-shadow:0 0 12px rgba(212,175,55,.35);animation:glow 2.6s ease-in-out infinite}
+@media(max-width:639px){.fl-badge{display:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="bg-ivory text-espresso font-sans antialiased selection:bg-crimson-100">
+
+<div id="cDot" class="cur"></div><div id="cRing" class="cur"></div>
+
+<div id="pre" class="fixed inset-0 z-[200] bg-burgundy-950 flex flex-col items-center justify-center">
+  <div class="beat w-20 h-20 rounded-2xl bg-gradient-to-br from-crimson-600 to-crimson-900 text-gold-300 flex items-center justify-center border border-gold-500/40 mb-6"><i data-i="heart" class="text-4xl"></i></div>
+  <svg viewBox="0 0 320 60" class="w-64 sm:w-80 h-14 overflow-visible"><defs><linearGradient id="g1"><stop offset="0" stop-color="#F43F5E"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#C81D25"/></linearGradient></defs>
+  <path class="ecg" fill="none" stroke="url(#g1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M0,32 L72,32 L90,15 L106,49 L124,5 L142,55 L158,32 L212,32 L228,21 L244,32 L320,32"/></svg>
+  <p class="font-display font-bold tracking-[.22em] text-ivory text-lg mt-3">Serene<span class="text-gold-400">Care</span> Clinic</p>
+</div>
+
+<div class="fixed top-0 inset-x-0 h-1 z-[100] pointer-events-none"><div id="prog" class="h-full w-0 bg-gradient-to-r from-crimson-600 via-crimson-400 to-gold-500 shadow-[0_0_14px_rgba(200,29,37,.85)]"></div></div>
+
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 bg-ivory/70 backdrop-blur-md">
+  <div class="wrap flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-3 group shrink-0">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-crimson-600 to-crimson-900 text-gold-300 flex items-center justify-center shadow-lg shadow-crimson-600/25 group-hover:rotate-6 transition-transform border border-gold-500/30"><i data-i="heart" class="text-xl"></i></div>
+      <div><span class="font-display font-extrabold text-xl block leading-none">Serene<span class="text-crimson-600">Care</span></span><span class="text-[10px] tracking-[.2em] text-gold-600 font-bold whitespace-nowrap">Medical &amp; Hospitality</span></div>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-espresso/80">
+      <a href="#home">Home</a><a href="#services">Services</a><a href="#stats">Impact</a><a href="#doctors">Specialists</a><a href="#testimonials">Stories</a><a href="#book">Book</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#book" class="btn hidden sm:inline-flex bg-gradient-to-r from-crimson-600 to-crimson-800 text-white text-sm px-5 py-2.5 !rounded-full shadow-lg shadow-crimson-600/25 border border-gold-500/25"><i data-i="cal" class="text-gold-300"></i>Book visit</a>
+      <button id="mBtn" aria-label="Open menu" class="md:hidden w-10 h-10 rounded-xl bg-crimson-50 text-crimson-700 flex items-center justify-center border border-crimson-100"><i data-i="menu" class="text-lg"></i></button>
+    </div>
+  </div>
+  <div id="mMenu" class="md:hidden hidden absolute top-full inset-x-0 bg-ivory/95 backdrop-blur-lg border-t border-crimson-100 shadow-2xl px-4 py-5 space-y-2">
+    <a href="#home" class="ml block px-4 py-2.5 rounded-xl hover:bg-crimson-50 font-medium">Home</a><a href="#services" class="ml block px-4 py-2.5 rounded-xl hover:bg-crimson-50 font-medium">Services</a><a href="#stats" class="ml block px-4 py-2.5 rounded-xl hover:bg-crimson-50 font-medium">Impact</a><a href="#doctors" class="ml block px-4 py-2.5 rounded-xl hover:bg-crimson-50 font-medium">Specialists</a><a href="#testimonials" class="ml block px-4 py-2.5 rounded-xl hover:bg-crimson-50 font-medium">Patient stories</a>
+    <a href="#book" class="ml block px-4 py-2.5 rounded-xl bg-gradient-to-r from-crimson-600 to-crimson-800 text-white font-semibold text-center">Book appointment</a>
+  </div>
+</header>
+
+<section id="home" class="relative flex items-center bg-gradient-to-br from-crimson-50 via-ivory to-crimson-100/40 overflow-hidden" style="padding-top:76px;min-height:100vh">
+  <canvas id="cv" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+  <div class="aurora absolute -top-24 -left-24 w-[30rem] h-[30rem] bg-crimson-400/20 blur-3xl pointer-events-none"></div>
+  <div class="aurora absolute bottom-0 right-0 w-[34rem] h-[34rem] bg-gold-500/20 blur-3xl pointer-events-none" style="animation-delay:-6s"></div>
+  <div id="drifts" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+  <svg class="absolute bottom-6 left-0 w-full h-16 pointer-events-none opacity-60" viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="ecg-run" fill="none" stroke="#C81D25" stroke-width="2.5" stroke-linecap="round" pathLength="1200" d="M0,30 L300,30 L320,12 L338,48 L358,4 L378,54 L396,30 L700,30 L720,18 L738,30 L1200,30"/></svg>
+  <div class="wrap relative z-10 py-14 lg:py-20 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_.85fr] gap-12 items-center">
+      <div class="text-center lg:text-left">
+        <div class="hf inline-flex items-center gap-2.5 bg-ivory/90 backdrop-blur border border-crimson-200 shadow-sm px-4 py-2 rounded-full mb-6">
+          <span class="radar flex h-2.5 w-2.5"><span class="relative rounded-full h-2.5 w-2.5 bg-crimson-600"></span></span>
+          <span class="text-xs sm:text-sm font-bold">24/7 emergency &amp; cardiac care · <span class="text-crimson-600">NABH certified</span></span>
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.9rem] font-extrabold leading-[1.12] tracking-tight mb-6">
+          <span class="k block overflow-hidden"><span>Royal precision</span></span>
+          <span class="k k2 block overflow-hidden"><span>medicine, with</span></span>
+          <span class="k k3 block overflow-hidden"><span class="grad-text italic">timeless hospitality</span></span>
+        </h1>
+        <p class="hf text-base sm:text-lg text-muted max-w-xl mx-auto lg:mx-0 mb-9 leading-relaxed">Renowned cardiac and medical specialists, painless diagnostics and five-star concierge service, all built around your comfort.</p>
+        <div class="hf flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <a href="#book" class="btn mag w-full sm:w-auto bg-gradient-to-r from-crimson-600 via-crimson-700 to-crimson-800 text-white px-8 py-4 shadow-xl shadow-crimson-700/30 border border-gold-500/30"><i data-i="cal" class="text-gold-300 text-lg"></i>Reserve appointment</a>
+          <a href="#services" class="btn mag w-full sm:w-auto bg-ivory hover:bg-crimson-50 border border-crimson-200 px-8 py-4 shadow-sm">Explore specialties<i data-i="arr" class="text-crimson-600"></i></a>
+        </div>
+      </div>
+      <div class="relative hidden sm:block">
+        <div id="stage" class="relative w-full aspect-square max-w-md mx-auto">
+          <div class="px absolute inset-6 rounded-[2.5rem] bg-gradient-to-br from-burgundy-950 via-crimson-900 to-crimson-700 shadow-2xl shadow-crimson-900/40 p-8 text-ivory flex flex-col justify-between border border-gold-500/30" data-d="12">
+            <div class="flex justify-between items-start"><div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center border border-gold-500/35"><i data-i="heart" class="text-2xl text-gold-300"></i></div><span class="px-3.5 py-1 rounded-full bg-gold-500/20 text-gold-200 text-xs font-bold border border-gold-400/40">Luxury private suites</span></div>
+            <div class="flex justify-center"><svg viewBox="0 0 120 120" class="w-28 h-28"><circle cx="60" cy="60" r="52" fill="none" stroke="#D4AF37" stroke-width="1.2" stroke-dasharray="6 5" opacity=".5"><animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="30s" repeatCount="indefinite"/></circle><circle cx="60" cy="60" r="38" fill="rgba(255,255,255,.06)" stroke="rgba(244,63,94,.45)" stroke-width="1.5"/><path d="M32 60 H47 L53 42 L61 78 L69 50 L75 60 H88" fill="none" stroke="#F5E6B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><p class="text-gold-300 text-xs font-semibold mb-1">SereneCare signature</p><h3 class="font-display text-2xl font-bold leading-snug">Calm spaces. Zero anxiety.</h3><p class="text-crimson-100/80 text-xs mt-2 leading-relaxed">Welcome lounge, complimentary herbal infusions and same-day digital diagnostics.</p></div>
+          </div>
+          <div class="fl-badge px bob absolute top-2 left-0 bg-ivory/95 backdrop-blur p-3.5 rounded-2xl shadow-xl border border-crimson-100 flex items-center gap-3 z-20" data-d="20"><div class="w-10 h-10 rounded-xl bg-crimson-50 text-crimson-600 flex items-center justify-center border border-crimson-100"><i data-i="cross"></i></div><div><p class="text-xs font-extrabold leading-none whitespace-nowrap">24/7 emergency</p><p class="text-[11px] text-muted mt-1 whitespace-nowrap">Rapid cardiac care</p></div></div>
+          <div class="fl-badge px bob2 absolute top-1/2 right-0 bg-ivory/95 backdrop-blur p-3.5 rounded-2xl shadow-xl border border-gold-200 flex items-center gap-3 z-20" data-d="24" style="margin-top:-28px"><div class="w-10 h-10 rounded-xl bg-gold-200/45 text-gold-600 flex items-center justify-center"><i data-i="star"></i></div><div><p class="text-xs font-extrabold leading-none whitespace-nowrap">4.9 rating</p><p class="text-[11px] text-muted mt-1 whitespace-nowrap">15k+ reviews</p></div></div>
+          <div class="fl-badge px bob3 absolute bottom-2 left-4 bg-ivory/95 backdrop-blur p-3.5 rounded-2xl shadow-xl border border-crimson-100 flex items-center gap-3 z-20" data-d="18"><div class="w-10 h-10 rounded-xl bg-burgundy-950 text-gold-400 flex items-center justify-center border border-gold-500/30"><i data-i="award"></i></div><div><p class="text-xs font-extrabold leading-none whitespace-nowrap">NABH certified</p><p class="text-[11px] text-muted mt-1 whitespace-nowrap">Global standards</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mqw bg-gradient-to-r from-crimson-900 via-crimson-700 to-crimson-900 py-4 border-y border-gold-500/35 overflow-hidden select-none"><div id="mq" class="mq items-center gap-10 text-ivory text-sm font-semibold"></div></div>
+
+<section id="services" class="py-24 bg-ivory">
+  <div class="wrap">
+    <div class="text-center max-w-2xl mx-auto mb-10 rv up"><span class="inline-block px-4 py-1.5 rounded-full bg-crimson-50 text-crimson-700 border border-crimson-100 text-xs font-bold mb-3">Our specialties</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold mb-5"><span class="h2u">Elevated medical care</span></h2>
+      <p class="text-muted text-sm sm:text-base">Pick a specialty, then hover a card to see it respond.</p></div>
+    <div id="filters" class="flex flex-wrap justify-center gap-3 mb-12 rv up"></div>
+    <div id="grid" class="grid gap-7 items-stretch" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"></div>
+  </div>
+</section>
+
+<section id="stats" class="py-20 bg-burgundy-950 text-ivory relative overflow-hidden">
+  <div class="aurora absolute -left-24 top-0 w-96 h-96 bg-crimson-600/20 blur-3xl pointer-events-none"></div>
+  <div class="wrap relative z-10"><div id="statRow" class="grid gap-8 text-center" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div></div>
+</section>
+
+<section id="doctors" class="py-24 bg-crimson-50/70">
+  <div class="wrap">
+    <div class="text-center max-w-2xl mx-auto mb-14 rv up"><span class="inline-block px-4 py-1.5 rounded-full bg-ivory text-crimson-700 border border-crimson-100 text-xs font-bold mb-3">Medical experts</span><h2 class="font-display text-3xl sm:text-4xl font-extrabold"><span class="h2u">Meet our specialists</span></h2></div>
+    <div id="docs" class="grid gap-7 items-stretch" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))"></div>
+  </div>
+</section>
+
+<section id="testimonials" class="py-24 bg-ivory overflow-hidden">
+  <div class="wrap text-center">
+    <div class="rv up mb-12"><span class="inline-block px-4 py-1.5 rounded-full bg-crimson-50 text-crimson-700 border border-crimson-100 text-xs font-bold mb-3">Patient stories</span><h2 class="font-display text-3xl sm:text-4xl font-extrabold"><span class="h2u">Cherished by our patients</span></h2></div>
+    <div id="car" class="max-w-[780px] mx-auto bg-gradient-to-br from-crimson-50 via-ivory to-gold-200/20 border border-crimson-100 rounded-[2.5rem] p-8 sm:p-12 shadow-xl shadow-crimson-900/5 rv zm">
+      <div class="font-display text-6xl leading-none text-crimson-200 mb-2">“</div>
+      <div id="slides" class="grid"></div>
+      <div id="dots" class="flex justify-center gap-2.5 mt-8"></div>
+    </div>
+  </div>
+</section>
+
+<section id="book" class="py-24 bg-gradient-to-br from-burgundy-950 via-crimson-900 to-burgundy-950 relative overflow-hidden">
+  <div class="aurora absolute top-0 right-0 w-96 h-96 bg-crimson-500/20 blur-3xl pointer-events-none"></div>
+  <div class="wrap relative z-10">
+    <div class="bg-ivory/95 rounded-[2.2rem] shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] border border-gold-500/25 rv up">
+      <div class="bg-gradient-to-br from-crimson-700 via-crimson-800 to-burgundy-950 text-ivory p-8 sm:p-10 flex flex-col justify-between gap-8">
+        <div><span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/20 text-gold-300 border border-gold-400/35 text-xs font-bold mb-4">Priority booking</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-extrabold mb-4">Reserve your care visit</h3><p class="text-crimson-100 text-sm leading-relaxed">Our concierge confirms your preferred suite within 10 minutes.</p></div>
+        <div class="space-y-4 text-sm">
+          <div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-white/10 text-gold-300 flex items-center justify-center border border-gold-500/20"><i data-i="phone"></i></span>+91 98765 43210</div>
+          <div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-white/10 text-gold-300 flex items-center justify-center border border-gold-500/20"><i data-i="mail"></i></span>concierge@serenecare.clinic</div>
+          <div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-white/10 text-gold-300 flex items-center justify-center border border-gold-500/20"><i data-i="pin"></i></span>42 Royal Wellness Ave, Green Park</div>
+        </div>
+      </div>
+      <div class="p-8 sm:p-10">
+        <form id="form" class="space-y-6" novalidate>
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div class="fg"><input id="fn" type="text" placeholder=" " autocomplete="name" required><label for="fn">Full name *</label></div>
+            <div class="fg"><input id="fp" type="tel" placeholder=" " autocomplete="tel" required><label for="fp">Phone number *</label></div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div class="fg"><select id="fd" required><option value="" disabled selected hidden></option><option>Cardiology</option><option>Express Diagnostics</option><option>Executive Wellness</option><option>Painless Dentistry</option></select><label for="fd">Specialty *</label></div>
+            <div class="fg"><input id="fdt" type="date" required><label for="fdt" class="fl">Preferred date *</label></div>
+          </div>
+          <div class="fg"><textarea id="fnote" rows="3" placeholder=" " class="resize-none"></textarea><label for="fnote">Comfort requests or notes</label></div>
+          <button type="submit" class="btn mag w-full bg-gradient-to-r from-crimson-600 via-crimson-700 to-crimson-900 text-white py-4 shadow-xl shadow-crimson-700/30 border border-gold-500/30"><i data-i="send" class="text-gold-300"></i>Request appointment</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-burgundy-950 text-crimson-100/75 pt-16 pb-10 border-t border-gold-500/20">
+  <div class="wrap">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-10 pb-12 border-b border-crimson-900/50">
+      <div><div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson-600 to-crimson-800 text-gold-300 flex items-center justify-center border border-gold-500/30"><i data-i="heart"></i></div><span class="font-display font-bold text-xl text-ivory">Serene<span class="text-gold-400">Care</span></span></div><p class="text-sm leading-relaxed">Royal medical precision with warm five-star hospitality, always centred on your comfort.</p></div>
+      <div><h4 class="font-display font-bold text-ivory mb-4">Navigate</h4><ul class="space-y-2 text-sm"><li><a href="#home" class="hover:text-gold-300">Home</a></li><li><a href="#services" class="hover:text-gold-300">Specialties</a></li><li><a href="#doctors" class="hover:text-gold-300">Specialists</a></li><li><a href="#book" class="hover:text-gold-300">Book a visit</a></li></ul></div>
+      <div><h4 class="font-display font-bold text-ivory mb-4">Hours</h4><ul class="space-y-2 text-sm"><li class="flex justify-between"><span>Mon–Sat</span><span class="text-ivory">8 AM–9 PM</span></li><li class="flex justify-between"><span>Sunday</span><span class="text-ivory">10 AM–4 PM</span></li><li class="flex justify-between pt-2 border-t border-crimson-900/50"><span class="text-gold-400 font-semibold">Emergency</span><span class="text-crimson-300 font-semibold">24/7</span></li></ul></div>
+      <div><h4 class="font-display font-bold text-ivory mb-4">Concierge</h4><p class="text-sm mb-2">42 Royal Wellness Ave, Green Park</p><p class="text-sm text-ivory font-semibold flex items-center gap-2"><i data-i="phone" class="text-gold-400"></i>+91 98765 43210</p></div>
+    </div>
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm"><p>© 2026 SereneCare Clinic. All rights reserved.</p>
+      <div class="glow inline-flex items-center gap-2 bg-burgundy-900 border border-gold-500/55 px-5 py-2.5 rounded-full"><span class="text-crimson-100/85 text-xs">Designed &amp; developed by</span><span class="font-display font-extrabold bg-gradient-to-r from-gold-300 via-crimson-300 to-gold-400 bg-clip-text text-transparent">#Creators</span></div></div>
+  </div>
+</footer>
+
+<div class="fixed right-6 z-40 flex flex-col gap-3.5" style="bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))">
+  <button id="top" aria-label="Back to top" class="w-12 h-12 rounded-full bg-ivory text-crimson-700 border border-crimson-200 shadow-xl flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none"><i data-i="up" class="text-lg"></i></button>
+  <a href="tel:108" aria-label="Emergency call 108" class="radar w-12 h-12 rounded-full bg-gradient-to-br from-crimson-600 to-crimson-800 text-ivory shadow-xl flex items-center justify-center hover:scale-110 transition-transform border border-gold-500/40"><i data-i="phone" class="text-lg relative"></i></a>
+  <a href="#book" aria-label="Quick book appointment" class="radar radar-g w-12 h-12 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-burgundy-950 shadow-xl flex items-center justify-center hover:scale-110 transition-transform"><i data-i="cal" class="text-lg relative"></i></a>
+</div>
+
+<div id="modal" role="dialog" aria-modal="true" class="fixed inset-0 z-[120] hidden items-center justify-center bg-burgundy-950/75 backdrop-blur-sm p-4">
+  <div id="mc" class="relative overflow-hidden bg-ivory rounded-3xl max-w-md w-full p-8 text-center shadow-2xl border border-gold-500/35 transition-all duration-300 scale-95 opacity-0">
+    <div id="cfb" class="absolute inset-0 pointer-events-none"></div>
+    <div class="relative z-10"><div class="w-16 h-16 rounded-full bg-gradient-to-br from-crimson-600 to-crimson-800 text-gold-300 flex items-center justify-center text-3xl mx-auto mb-5 shadow-lg border border-gold-400/40"><i data-i="check"></i></div>
+      <h3 class="font-display text-2xl font-extrabold mb-2">Request received</h3><p id="mm" class="text-muted text-sm leading-relaxed mb-6"></p>
+      <button id="mClose" class="btn w-full bg-gradient-to-r from-crimson-600 to-crimson-800 text-white py-3">Thank you</button></div>
+  </div>
+</div>
+<div id="toast" role="alert" class="fixed left-6 z-[130] hidden bg-burgundy-950 text-ivory px-5 py-3.5 rounded-2xl shadow-2xl items-center gap-3 text-sm font-medium border border-gold-500/35" style="bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))"><i data-i="alert" class="text-gold-400"></i><span id="tm"></span></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P={heart:'M19.5 12.6 12 20l-7.5-7.4A5 5 0 0 1 12 6a5 5 0 0 1 7.5 6.6zM3 12h4l2-3 3 6 2-3h7',phone:'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z',cal:'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',flask:'M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3',leaf:'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10zM2 21c0-3 1.9-5.5 6-7',tooth:'M7 3C5 3 3 5 3 8c0 4 2 5 2 9 0 3 1 4 2 4s1.5-3 2-5c.5-1 1-1 1.5 0 .5 2 1 5 2 5s2-1 2-4c0-4 2-5 2-9 0-3-2-5-4-5-2 0-3 1-5 1S9 3 7 3z',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',cross:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',star:'M12 2l3 7 7 .5-5 5 1.5 7.5-6.5-4-6.5 4L7 14.5 2 9.5 9 9z',mail:'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6',pin:'M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',arr:'M5 12h14M13 6l6 6-6 6',check:'M5 12l5 5 9-10',award:'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.2 13.9 7 22l5-3 5 3-1.2-8.1',bed:'M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',menu:'M4 6h16M4 12h16M4 18h16',up:'M12 19V5M5 12l7-7 7 7',alert:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 8v5M12 16h.01',send:'M22 2 11 13M22 2l-7 20-4-9-9-4z'};
+const icon=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const hydrate=()=>$$('[data-i]').forEach(e=>e.outerHTML=icon(e.dataset.i,e.className));
+
+/* data → markup */
+const SV=[['cardiology','heart','Cardiology Center','Advanced ECG, 4D echo screenings and proactive heart care from senior cardiologists.'],['diagnostics','flask','Express Diagnostics','Same-day lab results, precise digital imaging and gentle home sample collection.'],['wellness','leaf','Executive Wellness','Full preventive health screening, with a private lounge to relax in.'],['dental','tooth','Painless Dentistry','Laser whitening, ceramic implants and smile design in a spa-calm suite.'],['cardiology','shield','Cardiac Rehab & Care','Recovery plans that combine modern medicine with lifestyle guidance.'],['wellness','cross','Family Concierge','One physician for every generation, with priority booking and WhatsApp support.']];
+const FL=[['all','All'],['cardiology','Cardiology'],['diagnostics','Diagnostics'],['wellness','Wellness'],['dental','Dental']];
+$('#filters').innerHTML=FL.map(([k,l],i)=>`<button data-f="${k}" class="fb px-5 py-2.5 rounded-full text-sm font-semibold border transition-all ${i?'bg-crimson-50 text-espresso border-crimson-100 hover:bg-crimson-100':'bg-gradient-to-r from-crimson-600 to-crimson-800 text-white border-transparent shadow-md'}">${l}</button>`).join('');
+$('#grid').innerHTML=SV.map(([c,i,t,d],n)=>`<div class="si rv up" data-c="${c}" style="transition-delay:${(n%3)*90}ms"><div class="tilt"><div class="sic w-14 h-14 rounded-2xl ${n%2?'bg-gold-200/50 text-gold-600':'bg-crimson-100 text-crimson-700'} flex items-center justify-center text-2xl mb-6 transition-colors">${icon(i)}</div><h3 class="font-display text-xl font-bold mb-2">${t}</h3><p class="text-muted text-sm leading-relaxed mb-6">${d}</p><a href="#book" class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-crimson-700 hover:text-crimson-900">Reserve suite ${icon('arr','text-xs')}</a></div></div>`).join('');
+const ST=[[15,'k+','Happy patients','Trusted by families',96,'#C81D25'],[98,'%','Patient satisfaction','4.9 verified rating',98,'#D4AF37'],[25,'+','Senior specialists','Board-certified experts',88,'#F43F5E'],[0,'24/7','Emergency desk','Zero-wait response',100,'#D4AF37']];
+$('#statRow').innerHTML=ST.map(([n,s,t,d,p,c],i)=>`<div class="flex flex-col items-center rv zm" style="transition-delay:${i*90}ms"><div class="relative w-[140px] h-[140px] mb-4"><svg class="w-full h-full" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="8"/><circle class="ring" data-p="${p}" cx="60" cy="60" r="52" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div class="absolute inset-0 flex items-center justify-center font-display text-2xl font-extrabold">${n?`<span class="ct" data-t="${n}">0</span>${s}`:s}</div></div><p class="font-display font-bold">${t}</p><p class="text-xs text-gold-300 mt-1">${d}</p></div>`).join('');
+const DR=[['Dr. Ananya Sharma','Chief Cardiologist','MD, DM · 14 yrs','Mon–Sat · 9 AM–4 PM','lf'],['Dr. Vikram Nair','Senior Physician','MBBS, MD · 12 yrs','Mon–Fri · 10 AM–6 PM','up'],['Dr. Meera Krishnan','Lead Diagnostics','MBBS, MD · 10 yrs','Tue–Sun · 9:30 AM–5 PM','up'],['Dr. Karthik Raja','Dental Surgeon','BDS, MDS · 9 yrs','Mon–Sat · 11 AM–7 PM','rt']];
+$('#docs').innerHTML=DR.map(([n,r,q,h,a],i)=>`<div class="dc bg-ivory rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-crimson-900/15 transition-shadow border border-crimson-100 rv ${a}" style="transition-delay:${i*90}ms"><div class="relative h-64 bg-gradient-to-br ${i%2?'from-gold-200/40':'from-crimson-100/80'} to-ivory flex items-center justify-center overflow-hidden"><span class="absolute top-4 right-4 inline-flex items-center gap-2 bg-ivory/90 px-2.5 py-1 rounded-full text-[11px] font-bold text-crimson-700 border border-crimson-100"><span class="radar flex h-2 w-2"><span class="relative rounded-full h-2 w-2 bg-crimson-600"></span></span>Available</span><div class="fr w-28 h-28 rounded-full bg-gradient-to-br ${i%2?'from-crimson-600 to-crimson-900':'from-burgundy-950 to-crimson-800'} text-gold-300 flex items-center justify-center text-5xl shadow-xl border-4 border-ivory">${icon('user')}</div><div class="ov absolute inset-x-0 bottom-0 bg-burgundy-950/90 backdrop-blur-md text-ivory p-4 text-center border-t border-gold-500/30"><p class="text-xs text-gold-300 mb-2">${h}</p><a href="#book" class="inline-block bg-crimson-600 hover:bg-crimson-500 text-xs font-bold px-5 py-2 rounded-full">Book slot</a></div></div><div class="p-6 text-center"><h3 class="font-display font-bold text-lg">${n}</h3><p class="text-crimson-600 text-sm font-semibold">${r}</p><p class="text-xs text-muted mt-1">${q}</p></div></div>`).join('');
+const TS=[['It truly feels like a luxury boutique hotel rather than a hospital. Zero waiting, soothing hospitality, and Dr. Ananya explained every detail with grace.','Priya Sundaram','Cardiology patient'],['From the moment we walked in, the concierge handled everything, including cashless insurance. Calm, spotless and deeply comforting care.','Arun Prakash','Executive wellness guest'],['The best dental suite I have experienced. Completely painless care, warm lighting and instant digital follow-up reports.','Divya Bharathi','Dental care patient']];
+$('#slides').innerHTML=TS.map(([q,n,r],i)=>`<div class="slide ${i?'':'on'} flex flex-col items-center justify-center"><p class="text-base sm:text-lg font-medium leading-relaxed max-w-2xl mb-5">${q}</p><div class="stars flex text-gold-500 gap-1 mb-2">${icon('star').repeat(5).replaceAll('fill:none','')}</div><p class="font-display font-bold text-lg">${n}</p><p class="text-xs text-crimson-700 font-semibold">${r}</p></div>`).join('');
+$('#dots').innerHTML=TS.map((_,i)=>`<button class="dot h-2.5 rounded-full transition-all duration-300 ${i?'w-2.5 bg-crimson-200':'w-8 bg-crimson-600'}" aria-label="Story ${i+1}"></button>`).join('');
+const MQ=[['heart','24/7 cardiac & emergency care'],['clock','Zero-wait appointments'],['bed','Luxury private suites'],['shield','Cashless insurance concierge'],['award','NABH certified excellence']];
+const mq=MQ.map(([i,t])=>`<span class="flex items-center gap-2.5 whitespace-nowrap">${icon(i,'text-gold-400')}${t}</span><span class="text-gold-400">•</span>`).join('');
+$('#mq').innerHTML=`<div class="flex items-center gap-10 pr-10">${mq}</div><div class="flex items-center gap-10 pr-10" aria-hidden="true">${mq}</div>`;
+$('#drifts').innerHTML=Array.from({length:9},(_,i)=>`<span class="drift" style="left:${8+i*11}%;font-size:${16+(i%3)*10}px;animation-duration:${14+i*2}s;animation-delay:-${i*3}s">${icon(i%3?'cross':'heart')}</span>`).join('');
+hydrate();
+$$('svg.stars,.stars svg').forEach(s=>s.style.fill='currentColor');
+
+/* cursor */
+const cD=$('#cDot'),cR=$('#cRing');let mx=-100,my=-100,rx=-100,ry=-100;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cD.style.left=mx+'px';cD.style.top=my+'px'});
+(function f(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;cR.style.left=rx+'px';cR.style.top=ry+'px';requestAnimationFrame(f)})();
+document.addEventListener('mouseover',e=>cR.classList.toggle('hov',!!e.target.closest('a,button,.tilt,.dc')));
+
+/* preloader */
+let done=false;const go=()=>{if(done)return;done=true;$('#pre').classList.add('out');document.body.classList.add('ready')};
+addEventListener('load',()=>setTimeout(go,1000));setTimeout(go,3500);
+
+/* scroll: progress, navbar, spy, top button */
+const secs=$$('section[id]'),links=$$('#navbar nav a'),tb=$('#top');
+function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=(h>0?y/h*100:0)+'%';$('#navbar').classList.toggle('scrolled',y>40);
+ let cur='home';secs.forEach(s=>{if(y+160>=s.offsetTop)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+ const sh=y>700;tb.classList.toggle('opacity-0',!sh);tb.classList.toggle('translate-y-4',!sh);tb.classList.toggle('pointer-events-none',!sh)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+tb.onclick=()=>scrollTo({top:0});
+$('#mBtn').onclick=()=>$('#mMenu').classList.toggle('hidden');$$('.ml').forEach(l=>l.onclick=()=>$('#mMenu').classList.add('hidden'));
+
+/* hero particles */
+const cv=$('#cv'),cx=cv.getContext('2d');let pts=[];
+function size(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;pts=Array.from({length:Math.min(48,Math.floor(innerWidth/28))},(_,i)=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.5+1.5,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,c:i%4?'rgba(200,29,37,.36)':'rgba(212,175,55,.5)'}))}
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fillStyle=p.c;cx.fill();
+ for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<115){cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.strokeStyle=`rgba(200,29,37,${(1-d/115)*.15})`;cx.stroke()}}});requestAnimationFrame(loop)})();
+size();addEventListener('resize',size);
+
+/* parallax + magnetic (use `translate`, so they never clash with bob / hover transforms) */
+$('#home').addEventListener('mousemove',e=>{const r=$('#stage').getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;$$('.px').forEach(i=>{const d=+i.dataset.d||20;i.style.translate=`${x*d}px ${y*d}px`})});
+$$('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.14}px ${(e.clientY-r.top-r.height/2)*.24}px`});b.addEventListener('mouseleave',()=>b.style.translate='0 0')});
+$$('.btn').forEach(b=>b.addEventListener('click',function(e){const c=document.createElement('span'),d=Math.max(this.clientWidth,this.clientHeight),r=this.getBoundingClientRect();c.className='rip';c.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;this.appendChild(c);setTimeout(()=>c.remove(),650)}));
+
+/* tilt + spotlight */
+$$('.tilt').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');c.style.transform=`perspective(700px) rotateX(${(y/r.height-.5)*-10}deg) rotateY(${(x/r.width-.5)*10}deg) translateY(-6px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+
+/* filters */
+$$('.fb').forEach(b=>b.onclick=()=>{$$('.fb').forEach(x=>x.className='fb px-5 py-2.5 rounded-full text-sm font-semibold border transition-all bg-crimson-50 text-espresso border-crimson-100 hover:bg-crimson-100');
+ b.className='fb px-5 py-2.5 rounded-full text-sm font-semibold border transition-all bg-gradient-to-r from-crimson-600 to-crimson-800 text-white border-transparent shadow-md';
+ const f=b.dataset.f;$$('.si').forEach(i=>{const m=f==='all'||i.dataset.c===f;if(m){i.style.display='';setTimeout(()=>i.classList.add('on'),30)}else{i.classList.remove('on');setTimeout(()=>{if(!i.classList.contains('on'))i.style.display='none'},350)}})});
+
+/* reveal + stats */
+const io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.12});$$('.rv,.h2u').forEach(e=>io.observe(e));
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();
+ $$('.ring').forEach(r=>r.style.strokeDashoffset=326.7-326.7*r.dataset.p/100);
+ $$('.ct').forEach(c=>{const t=+c.dataset.t,s=performance.now();(function s2(n){const k=Math.min((n-s)/1600,1);c.textContent=Math.round(t*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(s2)})(s)})},{threshold:.25}).observe($('#stats'));
+
+/* carousel */
+const sl=$$('.slide'),dt=$$('.dot');let ci=0,tm;
+function show(i){sl.forEach((s,k)=>s.classList.toggle('on',k===i));dt.forEach((d,k)=>{d.classList.toggle('w-8',k===i);d.classList.toggle('bg-crimson-600',k===i);d.classList.toggle('w-2.5',k!==i);d.classList.toggle('bg-crimson-200',k!==i)});ci=i}
+const run=()=>{clearInterval(tm);tm=setInterval(()=>show((ci+1)%sl.length),4500)};
+dt.forEach((d,i)=>d.onclick=()=>{show(i);run()});$('#car').onmouseenter=()=>clearInterval(tm);$('#car').onmouseleave=run;run();
+
+/* booking form */
+const fdt=$('#fdt');fdt.min=new Date().toISOString().split('T')[0];
+const toast=m=>{$('#tm').textContent=m;const t=$('#toast');t.classList.remove('hidden');t.classList.add('flex');setTimeout(()=>{t.classList.add('hidden');t.classList.remove('flex')},3400)};
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+ const f={n:$('#fn'),p:$('#fp'),d:$('#fd'),t:fdt};let bad=null;
+ Object.values(f).forEach(i=>i.closest('.fg').classList.remove('bad'));
+ const ok={n:f.n.value.trim().length>1,p:/^[+\d][\d\s-]{8,14}$/.test(f.p.value.trim()),d:!!f.d.value,t:!!f.t.value&&f.t.value>=fdt.min};
+ for(const k in ok)if(!ok[k]){f[k].closest('.fg').classList.add('bad');bad=bad||k}
+ if(bad){toast({n:'Enter your full name.',p:'Enter a valid phone number (9–15 digits).',d:'Choose a specialty.',t:'Choose today or a later date.'}[bad]);f[bad].focus();return}
+ $('#mm').textContent=`Thank you, ${f.n.value.trim()}. Your ${f.d.value} visit on ${f.t.value} has been requested. Our concierge will call ${f.p.value.trim()} shortly.`;
+ const cb=$('#cfb');cb.innerHTML='';['#C81D25','#D4AF37','#F43F5E','#991B1B','#E9CE7C'].forEach((c,i)=>{for(let k=0;k<6;k++){const p=document.createElement('i');p.className='cf';p.style.cssText=`left:${Math.random()*100}%;background:${c};animation-delay:${Math.random()*.4}s`;cb.appendChild(p)}});
+ const m=$('#modal'),mc=$('#mc');m.classList.remove('hidden');m.classList.add('flex');setTimeout(()=>mc.classList.remove('scale-95','opacity-0'),20);$('#mClose').focus();e.target.reset()});
+const closeM=()=>{$('#mc').classList.add('scale-95','opacity-0');setTimeout(()=>{$('#modal').classList.add('hidden');$('#modal').classList.remove('flex')},250)};
+$('#mClose').onclick=closeM;$('#modal').onclick=e=>{if(e.target.id==='modal')closeM()};addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+</script>
+</body>
+</html>
